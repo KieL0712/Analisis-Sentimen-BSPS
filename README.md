@@ -43,7 +43,3 @@ Rujukan evaluasi dari Gemini adalah anotasi model bahasa, bukan anotasi manusia.
 
 - Kolom `penulis` berisi nama pengguna YouTube. Jaga repo tetap Private, atau anonimkan kolom itu sebelum dipublikasikan.
 - Leksikon pihak ketiga: InSet (github.com/fajri91/InSet) dan kamus alay (github.com/nasalsabila/kamus-alay). Cek lisensi masing-masing sebelum repo dibuat publik.
-
-## Tidak ikut di repo
-
-`.venv/`, `.DS_Store`, file sementara Office, dan `_arsip/` (berkas duplikat).
