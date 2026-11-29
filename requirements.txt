@@ -1,0 +1,15 @@
+pandas
+numpy
+scipy
+scikit-learn
+statsmodels
+matplotlib
+openpyxl
+wordcloud
+gensim
+Sastrawi
+pymannkendall
+scikit-posthocs
+transformers
+torch
+google-genai

@@ -1,0 +1,46 @@
+sentimen,rank,kata,z
+positif,1,bedah,20.71
+positif,2,program,15.99
+positif,3,swadaya,12.26
+positif,4,manfaat,11.03
+positif,5,program bedah,9.53
+positif,6,BSPS,9.51
+positif,7,masyarakat,9.44
+positif,8,sangat bantu,6.6
+positif,9,bantu masyarakat,6.32
+positif,10,warga,6.25
+positif,11,kurang mampu,5.04
+positif,12,berbagi,4.77
+positif,13,alamat,4.37
+positif,14,program BSPS,4.3
+positif,15,masyarakat butuh,4.17
+netral,1,lokasi,22.08
+netral,2,nyimak,18.83
+netral,3,hadir,17.75
+netral,4,assalamualaikum,15.99
+netral,5,video,15.85
+netral,6,daerah mana,13.27
+netral,7,daerah,11.11
+netral,8,hadir nyimak,10.86
+netral,9,kakak,10.24
+netral,10,konten,10.21
+netral,11,malam,9.91
+netral,12,ikut nyimak,9.59
+netral,13,lokasi mana,9.41
+netral,14,salam,9.3
+netral,15,lanjut,8.58
+negatif,1,beli,14.08
+negatif,2,tahun,13.35
+negatif,3,kpr,13.13
+negatif,4,tukang,12.13
+negatif,5,juta,10.67
+negatif,6,anak,9.64
+negatif,7,bayar,9.57
+negatif,8,cicilan,9.54
+negatif,9,lama,9.42
+negatif,10,tanah,9.17
+negatif,11,beli rumah,9.17
+negatif,12,habis,9.07
+negatif,13,ambil,8.7
+negatif,14,uang,8.58
+negatif,15,bangun,8.27
