@@ -1,6 +1,6 @@
 # Analisis Sentimen Komentar YouTube Program BSPS
 
-Pipeline analisis sentimen komentar YouTube tentang program BSPS (Bantuan Stimulan Perumahan Swadaya), disiapkan untuk publikasi ilmiah.
+Dari 14.368 komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS), 9.480 mendapat label sentimen. Sebanyak 31,4% dari komentar berlabel mengkritik program. Ketika bobot tiap komentar dihitung sebagai satu ditambah jumlah sukanya, porsi kritik naik menjadi 46,6%. Notebook juga merinci keluhan tentang biaya, tukang, dan kualitas bangunan.
 
 ## Struktur
 
@@ -37,9 +37,9 @@ python evaluasi_gemini.py
 
 ## Catatan metodologi
 
-Rujukan evaluasi dari Gemini adalah anotasi model bahasa, bukan anotasi manusia. Laporkan sebagai "silver standard berbasis LLM". Hasil dengan anotasi manual dua anotator mengikuti `docs/panduan_anotasi.md`.
+Evaluasi awal membandingkan prediksi dengan label dari Gemini (*silver standard*). Panduan untuk pemeriksaan terpisah oleh dua penilai manusia ada di [panduan anotasi](docs/panduan_anotasi.md).
 
 ## Data dan lisensi
 
-- Kolom `penulis` berisi nama pengguna YouTube. Jaga repo tetap Private, atau anonimkan kolom itu sebelum dipublikasikan.
+- Kolom `penulis` pada CSV sumber memuat nama akun YouTube. Dalam 14.368 komentar terdapat 10.896 nama akun yang berbeda.
 - Leksikon pihak ketiga: InSet (github.com/fajri91/InSet) dan kamus alay (github.com/nasalsabila/kamus-alay). Cek lisensi masing-masing sebelum repo dibuat publik.

@@ -2,13 +2,9 @@
 
 ## Mengapa ini perlu
 
-Model saat ini dievaluasi pada **31 contoh yang ditulis sendiri oleh analis** (sel C4 notebook).
-Itu bukan estimasi kinerja yang sahih: contohnya tidak diambil acak dari korpus, sengaja dipilih
-"kasus jelas", dan hanya menguji lapis aturan. Reviewer jurnal hampir pasti menolak angka 87% itu.
+Pemeriksaan awal memakai 31 contoh yang ditulis sendiri oleh analis untuk menguji aturan. Angka 87% pada contoh pilihan ini belum menunjukkan seberapa sering model memberi label yang tepat pada komentar di seluruh korpus.
 
-Protokol ini menggantinya dengan **uji manual yang benar**: 510 komentar diambil acak-terstratifikasi
-dari korpus nyata, dilabeli dua anotator independen, lalu dipakai mengukur akurasi & F1 model
-beserta selang kepercayaannya.
+Untuk mengukur akurasi dan F1 beserta selang kepercayaannya, protokol ini memakai sampel acak berstrata sebanyak 510 komentar. Dua penilai membaca komentar yang sama secara terpisah.
 
 ## Prosedur
 
