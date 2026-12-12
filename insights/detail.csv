@@ -1,0 +1,4 @@
+context_class,from_positive,from_neutral,from_negative,total,from_positive_pct,from_neutral_pct,from_negative_pct
+positif,115,7,15,137,83.94,5.11,10.95
+netral,125,108,130,363,34.44,29.75,35.81
+negatif,0,5,5,10,0.0,50.0,50.0

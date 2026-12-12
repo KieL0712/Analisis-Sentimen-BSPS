@@ -25,6 +25,21 @@ ChatGPT menilai sikap terhadap BSPS satu per satu dengan bantuan judul video bil
 
 Kedua lapisan memberi label yang sama pada 228 dari 510 komentar (44,7% tanpa pembobotan). Dari 70 kasus ambigu, 7 masuk kelompok negatif pada lapis kedua. Dengan hanya 3 label negatif yang tersisa jika kasus ambigu dikeluarkan, kesimpulan tentang besarnya kritik sangat peka terhadap aturan pelabelan.
 
+<!-- detail -->
+### Dari mana 363 label netral berasal?
+
+Dari 363 komentar tanpa sikap yang jelas terhadap BSPS, hanya 108 yang netral di kedua lapisan. Sisanya hampir berimbang antara prediksi positif dan negatif pada lapis pertama.
+
+![Asal setiap label](insights/detail.svg)
+
+Untuk tiap kelas kontekstual, saya membagi jumlah dari setiap kelas asal dengan total kelas tujuan. Perbandingan memakai sampel 510 komentar yang sama. Persentase ini menggambarkan sampel dan belum mengukur akurasi.
+
+[Data grafik](insights/detail.csv) · [Skrip Python](insights/detail.py) · [Buka visualisasi](https://kiel0712.github.io/bsps.html?lang=id#detail-study)
+
+Jalankan `python insights/detail.py` dari akar repositori untuk menghasilkan kembali tabel ini dari data yang disertakan.
+
+<!-- /detail -->
+
 ### Bahasa dalam komentar
 
 ![Frekuensi kata dan frasa](insights/vocabulary.svg)
