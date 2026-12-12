@@ -1,38 +1,54 @@
-# Analisis Sentimen Komentar YouTube Program BSPS
+# Analisis sentimen dua lapis pada komentar YouTube tentang BSPS
 
-## Apakah kritiknya ditujukan ke BSPS?
+## Apa yang sebenarnya dikritik?
 
-Dari 150 komentar berlabel negatif, 130 dinilai netral terhadap program saat ditinjau ulang. Keluhan soal KPR dan permohonan bantuan bisa bernada sedih tanpa mengkritik BSPS.
+Cicilan mahal dan atap bocor sama-sama bisa memicu keluhan. Apakah keluhan itu ditujukan kepada program bedah rumah? Dari 150 prediksi negatif, 130 komentar tidak menunjukkan sikap yang jelas terhadap BSPS.
 
-![Label awal dan hasil tinjauan](insights/figure.svg)
+[Studi interaktif](https://kiel0712.github.io/bsps.html?lang=id) · [Awan kata](https://kiel0712.github.io/bsps.html?lang=id#language) · [Matriks label](insights/comparison.csv) · [Frekuensi istilah](insights/terms.csv)
 
-[Studi interaktif](https://kiel0712.github.io/bsps.html?lang=id) · [Tabel topik model awal](insights/results.csv) · [Kode Python](insights/report.py)
+![Dari teks ke sikap terhadap BSPS](insights/figure.svg)
 
-Sampel mencakup 240 prediksi positif, 120 netral dan 150 negatif. ChatGPT menilai sikap terhadap program dari teks dan konteks judul video. Prediksi lama dicocokkan lewat ID setelah peninjauan.
+### Lapis 1 · Klasifikasi otomatis
 
-Ada 70 keputusan yang masih meragukan. Hasil berikut mengukur kesesuaian dua penilaian pada sampel.
+Aturan bahasa, leksikon InSet dan model transformer menghasilkan 9.480 label dari 14.368 komentar. Sampel berstrata berisi 240 prediksi positif, 120 netral dan 150 negatif. Prosedur ini mengambil sampel dari komentar yang sudah mendapat prediksi. Sebanyak 4.888 komentar tanpa label tidak masuk kerangka sampel.
 
-Jalankan `python insights/report.py` dari akar repositori untuk menghitung ulang tabel topik dari model awal. 
+### Lapis 2 · Sikap terhadap program
 
-### Peninjauan komentar BSPS
+ChatGPT menilai sikap terhadap BSPS satu per satu dengan bantuan judul video bila perlu, tanpa melihat prediksi tiap komentar. Kesesuaian label mengukur konsistensi. Pengujian akurasi memerlukan acuan dari penilai manusia. Lapis ini menggunakan konteks bahasa tanpa leksikon atau library sentimen. Skrip Python hanya mengolah file dan menghitung ringkasan. [Panduan anotasi](docs/panduan_anotasi.md) mendokumentasikan cara mengumpulkan acuan manusia secara independen.
 
-| Prediksi awal | Positif pada tinjauan | Netral pada tinjauan | Negatif pada tinjauan |
+| Kelas | Lapis 1 pada sampel | Lapis 2 | Lapis 2 tanpa kasus ambigu |
 |---|---:|---:|---:|
-| Positif | 115 | 125 | 0 |
-| Netral | 7 | 108 | 5 |
-| Negatif | 15 | 130 | 5 |
+| Positif | 240 | 137 | 103 |
+| Netral | 120 | 363 | 334 |
+| Negatif | 150 | 10 | 3 |
+| Jumlah | 510 | 510 | 440 |
 
-[Matriks CSV](insights/comparison.csv) · [Periksa hitungan](insights/compare.py)
+Kedua lapisan memberi label yang sama pada 228 dari 510 komentar (44,7% tanpa pembobotan). Dari 70 kasus ambigu, 7 masuk kelompok negatif pada lapis kedua. Dengan hanya 3 label negatif yang tersisa jika kasus ambigu dikeluarkan, kesimpulan tentang besarnya kritik sangat peka terhadap aturan pelabelan.
 
-Sebanyak 137 komentar dinilai positif, 363 netral dan 10 negatif terhadap bantuan bedah rumah. Prediksi awal sama dengan hasil tinjauan pada 228 dari 510 komentar (44,7% tanpa pembobotan). Sampel ini berasal dari 9.480 hasil klasifikasi dan dipilih menurut prediksi awal. Proporsinya tidak dapat diterapkan langsung pada 14.368 komentar.
+### Bahasa dalam komentar
 
-**Asal label.** ChatGPT membaca teks satu per satu sebelum membandingkannya dengan prediksi awal. Peninjauan ini tidak menggunakan leksikon, paket analisis sentimen, atau skrip inferensi. Label pembanding ini belum divalidasi oleh penilai manusia. Pengukuran kesepakatan antarmanusia tetap mengikuti [protokol awal](docs/panduan_anotasi.md).
+![Frekuensi kata dan frasa](insights/vocabulary.svg)
+
+Setiap istilah dihitung sekali per komentar. Satu komentar dapat memuat beberapa istilah. Skrip menggunakan daftar istilah terpilih, huruf kecil dan pasangan kata yang berurutan. Hanya istilah dengan sedikitnya lima komentar yang ditampilkan. Variasi ejaan tidak digabung. Frekuensi ucapan semoga atau sukses selalu tidak dengan sendirinya membuktikan dukungan terhadap BSPS.
+
+Dari 363 komentar netral, 126 membahas topik lain, 76 berupa sapaan atau respons umum, 69 menanggapi tokoh atau konten, 50 bertanya, 21 meminta bantuan, 14 memberi keterangan faktual dan 7 tidak menunjukkan sikap yang bisa ditentukan. Memisahkan relevansi dari sentimen menjadi prioritas sebelum memodelkan opini atas program.
 
 **Batas sasaran.** Dukungan pada pelaksanaan dan manfaat dinilai positif. Keluhan tentang seleksi penerima atau proses dinilai negatif. Permintaan bantuan tanpa evaluasi dinilai netral. Topik lain seperti PKH, cicilan rumah komersial atau renovasi acara TV juga netral terhadap BSPS. Judul video membantu menafsirkan rujukan yang samar. Tujuh respons tanpa sikap yang dapat dikenali dimasukkan ke netral dan ditandai dalam 70 kasus yang perlu diperiksa. Kategori netral karenanya mencakup komentar di luar topik. Sebelum mengestimasi opini, pisahkan relevansi dari sentimen dan periksa sampel baru.
 
-**Reproduksi.** Hanya matriks agregat yang diterbitkan. Pemegang berkas label dapat menjalankan `python insights/compare.py Label_BSPS_510.csv` dari akar repositori. Skrip memeriksa identitas berkas sumber, memasangkan ID sampel dan menghitung tabel. Skrip tidak membuat label. Kaitkan ID dengan teks melalui lembar `Anotator_1` pada `Coding/sampel_anotasi_bsps.xlsx` versi awal. Berkas tinjauan tidak menyalin nama akun atau komentar.
+### Reproduksi
 
-### Analisis awal dengan label model
+Jalankan dari akar repositori dengan Python 3.10 atau lebih baru.
+
+```bash
+python insights/terms.py
+python insights/report.py
+```
+
+[terms.py](insights/terms.py) menghasilkan frekuensi dari sampel asli. [report.py](insights/report.py) menghitung [jumlah dan interval Wilson per aspek](insights/results.csv) dari tabel model lapis pertama. Aspek dapat bertumpang tindih. Interval menggunakan asumsi komentar independen dan tidak mencakup kesalahan klasifikasi.
+
+Untuk menjaga privasi, hasil baru yang dibagikan hanya agregat. Pemegang file label dapat menjalankan `python insights/compare.py Label_BSPS_510.csv` untuk menghitung matriks dan memeriksa kecocokan 510 ID dengan berkas sumber. Skrip tidak menciptakan label.
+
+### Analisis lapis pertama pada seluruh data
 
 Dari 14.368 komentar YouTube tentang Bantuan Stimulan Perumahan Swadaya (BSPS), 9.480 mendapat label sentimen. Model mengklasifikasikan 31,4% dari komentar berlabel sebagai negatif. Ketika bobot tiap komentar dihitung sebagai satu ditambah jumlah sukanya, porsi label negatif naik menjadi 46,6%. Notebook juga merinci keluhan tentang biaya, tukang, dan kualitas bangunan.
 
